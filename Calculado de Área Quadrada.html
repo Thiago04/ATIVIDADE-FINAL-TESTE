@@ -1,0 +1,84 @@
+<html>
+
+<head>
+
+    <title>Calculadora Área Quadrada</title>
+
+</head>
+
+<body>
+    <h1>Calculadora Área Quadrada</h1>
+    <input id="Numero1" type="text" placeholder="Digite o primeiro número"> <br><br>
+    <input id="Numero2" type="text" placeholder="Digite o segundo número"> <br><br>
+    <button id="Cálculo" onclick="calculo()">Clique para Calcular</button>
+    <br>
+    <h3>Testes</h3>
+    <button id="testarcalculo" onclick="testarcalculo()">Testar Cálculo</button>
+    <button id="testarInput" onclick="testarInput()">Testar Input</button>
+    <button id="testarBotao" onclick="testarBotao()">Testar Botão</button>
+    <p>
+    <div id="calculo">
+        <p>O resultado aparecerá aqui:</p>
+    </div>
+
+</body>
+
+<script>
+
+    function limparResultados() {
+        document.getElementById("calculo").innerHTML = "";
+    }
+
+    //teste input
+    function testarInput() {
+        limparResultados();
+        const comp = document.getElementById("Numero2");
+        if (comp) {
+            document.getElementById("calculo").innerHTML = "Input Encontrado";
+        }
+        else {
+            document.getElementById("calculo").innerHTML = "Input não Encontrado";
+        }
+    }
+    //teste botão
+    function testarBotao() {
+        limparResultados();
+        const comp = document.getElementById("Cálculo");
+        if (comp) {
+            document.getElementById("calculo").innerHTML = "Botão Encontrado";
+        }
+        else {
+            document.getElementById("calculo").innerHTML = "Botão não Encontrado"
+        }
+    }
+
+    function testarcalculo() {
+        document.getElementById("Numero1").value = "5"
+        document.getElementById("Numero2").value = "5"
+
+        let resultado = calculo()
+
+        if (resultado === 25) {
+            document.getElementById("calculo").innerHTML = "Teste ok: " + resultado;
+        } else {
+            document.getElementById("calculo").innerHTML = "Erro no Teste: " + resultado;
+        }
+    }
+
+    function calculo() {
+        limparResultados();
+        let numero1 = parseFloat(document.getElementById("Numero1").value);
+        let numero2 = parseFloat(document.getElementById("Numero2").value);
+        if (isNaN(numero1) || isNaN(numero2)) {
+            document.getElementById("calculo").innerHTML = "Por favor, insira números válidos.";
+            return null;
+        } else {
+            let resultado = numero1 * numero2;
+            document.getElementById("calculo").innerHTML = "O resultado do cálculo é: " + resultado;
+            return resultado;
+        }
+    }
+
+</script>
+
+</html>
